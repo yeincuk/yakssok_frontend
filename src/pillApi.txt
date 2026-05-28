@@ -1,0 +1,26 @@
+// ngrok 주소 바꿀 때 여기만 수정하면 됨
+export const PILL_API_URL = "https://handled-mop-arbitrate.ngrok-free.dev";
+
+export const identifyPill = async (imageUri, question = "이거 무슨 약이야?") => {
+  const formData = new FormData();
+  formData.append("image", {
+    uri: imageUri,
+    type: "image/jpeg",
+    name: "pill.jpg",
+  });
+  formData.append("question", question);
+
+  const response = await fetch(`${PILL_API_URL}/identify`, {
+    method: "POST",
+    body: formData,
+  });
+
+  if (!response.ok) throw new Error("서버 오류");
+  return await response.json();
+  // { answer: "...", ocr_text: "..." }
+};
+
+export const checkHealth = async () => {
+  const response = await fetch(`${PILL_API_URL}/health`);
+  return await response.json();
+};
